@@ -1,0 +1,443 @@
+/* ===== Design tokens ===== */
+:root {
+  --bg: #0f1220;
+  --panel: #161a2b;
+  --muted: #8a90a7;
+  --text: #e9edf5;
+  --accent: #6aa9ff;
+  --danger: #ff6b6b;
+  --warning: #ffc857;
+  --radius: 14px;
+  --shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
+}
+[data-theme="light"] {
+  --bg: #f6f7fb;
+  --panel: #fff;
+  --muted: #6a7280;
+  --text: #1b2130;
+  --accent: #2563eb;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* ===== Base ===== */
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font: 16px/1.55 system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+  color: var(--text);
+  background: radial-gradient(
+      1200px 600px at 10% -10%,
+      rgba(82, 99, 255, 0.12),
+      transparent 40%
+    ),
+    radial-gradient(
+      900px 400px at 100% 20%,
+      rgba(83, 223, 163, 0.1),
+      transparent 35%
+    ),
+    var(--bg);
+}
+
+/* ===== Header: balance layout & spacing ===== */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: grid;
+  /* ✅ brand | search | controls (theme + add) */
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  margin: 12px;
+  background: color-mix(in lab, var(--panel) 92%, transparent);
+  border: 1px solid color-mix(in lab, var(--panel) 88%, var(--text) 12%);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(8px);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand svg {
+  width: 24px;
+  height: 24px;
+}
+.brand span:first-of-type {
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  font-size: 18px;
+}
+.brand span:last-of-type {
+  font-weight: 500;
+  color: var(--muted);
+}
+
+/* ✅ กล่องปุ่มด้านขวา */
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+.controls > * {
+  flex: 0 0 auto;
+} /* กันถูกยืด/หด */
+
+/* Search becomes flexible and compact */
+.search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--panel);
+  border: 1px solid color-mix(in lab, var(--panel) 78%, var(--text) 16%);
+  min-width: 240px;
+  width: 100%;
+}
+.search input {
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: var(--text);
+  width: 100%;
+  font-size: 14px;
+}
+
+/* Buttons: consistent sizes */
+.btn {
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--accent);
+  transition: transform 0.06s ease, filter 0.2s ease;
+}
+.btn.secondary {
+  background: color-mix(in lab, var(--panel) 80%, var(--text) 6%);
+  border: 1px solid color-mix(in lab, var(--panel) 78%, var(--text) 18%);
+}
+.btn:hover {
+  filter: brightness(1.05);
+}
+.btn:active {
+  transform: translateY(1px);
+}
+
+/* เดิมให้ icon มีขนาดตายตัว */
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+
+/* ✅ ทำให้ปุ่มใน .controls สูงเท่ากันและจัดกึ่งกลางแนวตั้ง */
+.controls .btn,
+.controls .icon-btn {
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+.controls .btn {
+  padding: 0 16px;
+} /* ปรับ padding ปุ่มหลักเฉพาะใน controls */
+.controls .icon-btn {
+  padding: 0;
+} /* ไอคอนไม่มี padding เกิน */
+
+/* ===== Board & columns ===== */
+main {
+  padding: 0 16px 24px;
+}
+.board {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(3, minmax(280px, 1fr));
+  align-items: start;
+}
+.column {
+  background: var(--panel);
+  border: 1px solid color-mix(in lab, var(--panel) 78%, var(--text) 14%);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.column-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+  background: color-mix(in lab, var(--panel) 94%, var(--text) 2%);
+  border-bottom: 1px dashed color-mix(in lab, var(--panel) 70%, var(--text) 24%);
+}
+.column-title {
+  font-weight: 800;
+  font-size: 16px;
+}
+.count {
+  font-size: 12px;
+  color: var(--muted);
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in lab, var(--panel) 70%, var(--text) 26%);
+}
+.dropzone {
+  padding: 14px;
+  display: grid;
+  gap: 12px;
+  min-height: 140px;
+}
+.dropzone.dragover {
+  outline: 2px dashed var(--accent);
+  outline-offset: -6px;
+  background: color-mix(in lab, var(--panel) 88%, var(--accent) 6%);
+}
+
+/* ===== Task cards ===== */
+.task {
+  background: color-mix(in lab, var(--panel) 86%, var(--text) 4%);
+  border: 1px solid color-mix(in lab, var(--panel) 78%, var(--text) 18%);
+  border-radius: 14px;
+  padding: 12px;
+  display: grid;
+  gap: 8px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+}
+.task[draggable="true"] {
+  cursor: grab;
+}
+.task:active {
+  cursor: grabbing;
+}
+.task-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: flex-start;
+}
+.title {
+  font-weight: 800;
+}
+.meta {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+.badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  border: 1px solid transparent;
+}
+.priority-low {
+  background: rgba(83, 223, 163, 0.15);
+  color: #53dfa3;
+  border-color: rgba(83, 223, 163, 0.35);
+}
+.priority-medium {
+  background: rgba(255, 200, 87, 0.15);
+  color: #ffc857;
+  border-color: rgba(255, 200, 87, 0.35);
+}
+.priority-high {
+  background: rgba(255, 107, 107, 0.18);
+  color: #ff6b6b;
+  border-color: rgba(255, 107, 107, 0.35);
+}
+.task-actions {
+  display: flex;
+  gap: 6px;
+}
+.chip-btn {
+  appearance: none;
+  border: 1px solid color-mix(in lab, var(--panel) 78%, var(--text) 22%);
+  background: transparent;
+  color: var(--muted);
+  padding: 6px 8px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.chip-btn:hover {
+  color: var(--text);
+  border-color: color-mix(in lab, var(--panel) 70%, var(--text) 38%);
+}
+.chip-btn.danger {
+  color: var(--danger);
+  border-color: color-mix(in lab, var(--panel) 70%, var(--danger) 40%);
+}
+
+/* ===== Dialog ===== */
+dialog {
+  border: 0;
+  border-radius: 18px;
+  padding: 0;
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: var(--shadow);
+  width: min(560px, 92vw);
+}
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.45);
+}
+.dialog-header {
+  padding: 16px 18px;
+  border-bottom: 1px dashed color-mix(in lab, var(--panel) 70%, var(--text) 24%);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.dialog-body {
+  padding: 16px 18px;
+  display: grid;
+  gap: 12px;
+}
+.grid-2 {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 1fr 1fr;
+}
+.field {
+  display: grid;
+  gap: 6px;
+}
+.field label {
+  font-size: 13px;
+  color: var(--muted);
+}
+.field input,
+.field textarea,
+.field select {
+  background: color-mix(in lab, var(--panel) 88%, var(--text) 4%);
+  border: 1px solid color-mix(in lab, var(--panel) 78%, var(--text) 20%);
+  color: var(--text);
+  padding: 10px 12px;
+  border-radius: 10px;
+  outline: none;
+}
+.row {
+  display: flex;
+  justify-content: end;
+  gap: 10px;
+  padding: 0 18px 18px;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 960px) {
+  header {
+    grid-template-columns: auto 1fr auto;
+    gap: 10px;
+  }
+  /* มือถือ: ซ่อนปุ่มธีมเพื่อประหยัดที่ เหลือปุ่ม New Task */
+  .controls .btn:first-child {
+    display: none;
+  }
+  .board {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 560px) {
+  body {
+    font-size: 15px;
+  }
+  header {
+    margin: 8px;
+    padding: 10px 12px;
+    border-radius: 14px;
+  }
+  .icon-btn {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* ===== Mobile / Narrow screens ===== */
+@media (max-width: 680px) {
+  /* จัด header เป็น 2 แถว: brand + controls / search เต็มแถว */
+  header {
+    grid-template-areas:
+      "brand controls"
+      "search search";
+    grid-template-columns: 1fr auto;
+    row-gap: 10px;
+  }
+  .brand {
+    grid-area: brand;
+  }
+  .search {
+    grid-area: search;
+    min-width: 0;
+    padding: 8px 10px;
+  }
+  .controls {
+    grid-area: controls;
+  }
+
+  /* ย่อรายละเอียดเล็กน้อย */
+  .brand span:last-of-type {
+    display: none;
+  } /* ซ่อน (Vanilla JS) */
+  .search input {
+    font-size: 14px;
+  }
+  .controls .btn,
+  .controls .icon-btn {
+    height: 40px; /* ปรับสูงให้พอดีมือ */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+  }
+  .controls .btn {
+    padding: 0 12px;
+    font-size: 14px;
+  } /* ปรับปุ่ม + New Task */
+
+  /* ให้บอร์ดแถวเดียว */
+  .board {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .column {
+    border-radius: 16px;
+  }
+  .dropzone {
+    min-height: 120px;
+  }
+  .task {
+    padding: 10px;
+    border-radius: 12px;
+  }
+}
+
+@media (max-width: 400px) {
+  header {
+    margin: 8px;
+    padding: 8px 10px;
+    border-radius: 14px;
+  }
+  .search input {
+    font-size: 13px;
+  }
+  .controls .btn {
+    font-size: 13px;
+    padding: 0 10px;
+  }
+}

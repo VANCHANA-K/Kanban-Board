@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kanban Board — Vanilla JS</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="brand" aria-label="App brand">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M5 19h14M5 5h14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span>Kanban Board</span>
+      <span style="font-weight:500;color:var(--muted);">(Vanilla JS)</span>
+    </div>
+
+    <div class="search" role="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="search" type="search" placeholder="Search tasks… (⌘/Ctrl + K)" aria-label="Search tasks" />
+    </div>
+
+    <div class="controls">
+      <button class="btn secondary icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme">🌓</button>
+      <button class="btn" id="addBtn">+ New Task</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="board" aria-label="Kanban board">
+      <article class="column" data-status="backlog" aria-labelledby="h-backlog">
+        <div class="column-header"><div class="column-title"><span id="h-backlog">Backlog</span></div><span class="count" data-count="backlog">0</span></div>
+        <div class="dropzone" data-dropzone="backlog" aria-label="Backlog tasks"></div>
+      </article>
+
+      <article class="column" data-status="progress" aria-labelledby="h-progress">
+        <div class="column-header"><div class="column-title"><span id="h-progress">In Progress</span></div><span class="count" data-count="progress">0</span></div>
+        <div class="dropzone" data-dropzone="progress" aria-label="In progress tasks"></div>
+      </article>
+
+      <article class="column" data-status="done" aria-labelledby="h-done">
+        <div class="column-header"><div class="column-title"><span id="h-done">Done</span></div><span class="count" data-count="done">0</span></div>
+        <div class="dropzone" data-dropzone="done" aria-label="Done tasks"></div>
+      </article>
+    </section>
+  </main>
+
+  <!-- Task Modal -->
+  <dialog id="taskDialog" aria-labelledby="dialogTitle">
+    <form method="dialog" id="taskForm">
+      <div class="dialog-header">
+        <h3 id="dialogTitle" style="margin:0;">New Task</h3>
+        <button class="chip-btn" value="cancel" aria-label="Close">✕</button>
+      </div>
+      <div class="dialog-body">
+        <input type="hidden" id="taskId" />
+        <div class="field">
+          <label for="title">Title</label>
+          <input id="title" required placeholder="e.g. Build landing page" />
+        </div>
+        <div class="field">
+          <label for="desc">Description</label>
+          <textarea id="desc" rows="3" placeholder="Optional details…"></textarea>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="priority">Priority</label>
+            <select id="priority">
+              <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="due">Due date</label>
+            <input id="due" type="date" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="status">Column</label>
+            <select id="status">
+              <option value="backlog">Backlog</option>
+              <option value="progress">In Progress</option>
+              <option value="done">Done</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <button class="btn secondary" value="cancel">Cancel</button>
+        <button class="btn" id="saveBtn" value="default">Save Task</button>
+      </div>
+    </form>
+  </dialog>
+
+  <template id="taskTpl">
+    <div class="task" draggable="true">
+      <div class="task-top">
+        <div>
+          <div class="title"></div>
+          <div class="meta">
+            <span class="badge priority">Priority</span>
+            <span class="due"></span>
+          </div>
+        </div>
+        <div class="task-actions">
+          <button class="chip-btn edit" title="Edit">Edit</button>
+          <button class="chip-btn danger delete" title="Delete">Delete</button>
+        </div>
+      </div>
+      <div class="desc"></div>
+    </div>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
